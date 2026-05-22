@@ -1,0 +1,108 @@
+Algoritmo CalcularNotas
+	
+    Definir codigo Como Cadena
+    Definir nombre Como Cadena
+    Definir p1, p2, p3, promedio, notaFinal Como Real
+    Definir inasistencias Como Entero
+    Definir opcion, i Como Entero
+	
+    Dimension codigos[10]
+    Dimension nombres[10]
+    Dimension nota1[10]
+    Dimension nota2[10]
+    Dimension nota3[10]
+    Dimension faltas[10]
+    Dimension finales[10]
+	
+    Repetir
+		
+        Escribir "==============================="
+        Escribir "        MENU PRINCIPAL"
+        Escribir "==============================="
+        Escribir "1. Registrar estudiantes"
+        Escribir "2. Mostrar listado"
+        Escribir "3. Calcular notas finales"
+        Escribir "4. Salir"
+        Escribir "Seleccione una opcion: "
+        Leer opcion
+		
+        Segun opcion Hacer
+			
+            1:
+                Para i <- 1 Hasta 10 Hacer
+					
+                    Escribir "Estudiante ", i + 1
+					
+                    Escribir "Ingrese codigo:"
+                    Leer codigos[i]
+					
+                    Escribir "Ingrese nombre:"
+                    Leer nombres[i]
+					
+                    Escribir "Ingrese nota 1:"
+                    Leer nota1[i]
+					
+                    Escribir "Ingrese nota 2:"
+                    Leer nota2[i]
+					
+                    Escribir "Ingrese nota 3:"
+                    Leer nota3[i]
+					
+                    Escribir "Ingrese inasistencias:"
+                    Leer faltas[i]
+					
+                FinPara
+				
+            2:
+                Escribir "==============================="
+                Escribir "LISTADO DE ESTUDIANTES"
+                Escribir "==============================="
+				
+                Para i <- 0 Hasta 9 Hacer
+                    Escribir codigos[i], " - ", nombres[i]
+                FinPara
+				
+            3:
+                Escribir "==============================================================="
+                Escribir "COD  NOMBRE   P1   P2   P3   INASISTENCIAS   NOTA FINAL"
+                Escribir "==============================================================="
+				
+                Para i <- 0 Hasta 9 Hacer
+					
+                    promedio <- (nota1[i] + nota2[i] + nota3[i]) / 3
+					
+                    Si faltas[i] >= 10 Y faltas[i] < 15 Entonces
+                        notaFinal <- promedio - 0.5
+                    Sino
+                        Si faltas[i] >= 15 Entonces
+                            notaFinal <- promedio - 1
+                        Sino
+                            notaFinal <- promedio
+                        FinSi
+                    FinSi
+					
+                    finales[i] <- notaFinal
+					
+                    Escribir "codigos[i] "
+					Escribir "nombres[i]"
+					Escribir "nota1[i]"
+					Escribir "nota2[i]"
+					Escribir "nota3[i]"
+					Escribir "faltas[i]"
+					Escribir " finales[i]"
+				FinPara
+                
+				
+            4:
+                Escribir "Saliendo del programa..."
+				
+            De Otro Modo:
+                Escribir "Opcion invalida"
+				
+        FinSegun
+		
+    Hasta Que opcion = 4
+	
+FinAlgoritmo
+
+
